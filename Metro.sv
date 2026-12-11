@@ -558,7 +558,7 @@ wire [95:0]  sdr_st;
 
 metro_main #(.GFX_AW(GAW)) u_main
 (
-	.clk(clk_sys), .reset(mc_rst), .cen_phi1(cen_phi1), .cen_phi2(cen_phi2), .win_mame(status[7]), .flip_force((cfg_board <= 8'd6 || cfg_board == 8'd8 || cfg_board == 8'd9 || cfg_board == 8'd10 || cfg_board == 8'd12 || cfg_board == 8'd13) ? !sw[0][6] : (cfg_board == 8'd7 || cfg_board == 8'd11) ? !sw[2][6] : (cfg_board == 8'd17) ? !sw[0][4] : 1'b0), .pal_latch(1'b1), .i_board(cfg_board),
+	.clk(clk_sys), .reset(mc_rst), .cen_phi1(cen_phi1), .cen_phi2(cen_phi2), .win_mame(status[7]), .flip_force((cfg_board <= 8'd6 || cfg_board == 8'd8 || cfg_board == 8'd9 || cfg_board == 8'd10 || cfg_board == 8'd12 || cfg_board == 8'd13) ? !sw[0][6] : (cfg_board == 8'd7 || cfg_board == 8'd11) ? !sw[2][6] : 1'b0), .pal_latch(1'b1), .i_board(cfg_board),
 	.rom_req(rom_req), .rom_addr(rom_addr), .rom_ack(rom_ack), .rom_data(rom_data),
 	.gfx_req(gfx_req), .gfx_addr(gfx_addr), .gfx_len(gfx_len), .gfx_data(gfx_data), .gfx_valid(gfx_valid), .gfx_size(cfg_gfxsize),
 	.in0(d_in0), .in1(d_in1), .dsw0({sw[1], sw[0]}), .dsw1({sw[3], sw[2]}), .in2(fam_f ? f_in2 : in2), .o_roz_ctrl(), .o_sr3_req(sr3_req), .o_sr3_we(sr3_we), .o_sr3_addr(sr3_addr), .o_sr3_wdata(sr3_wdata), .o_sr3_be(sr3_be), .i_sr3_rdata(sr3_rdata), .i_sr3_ack(sr3_ack),
